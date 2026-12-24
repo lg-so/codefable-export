@@ -1,0 +1,11 @@
+# Limites de segurança
+
+Os links passam por validação local e são reconstruídos sem parâmetros de rastreamento. A listagem e a consulta usam yt-dlp em modo de metadados com configuração externa, plugins e componentes remotos desativados. Deno é fornecido no pacote. As plataformas recebem requisições de rede. Não há telemetria ou leitura dos cookies do navegador. As transferências de mídia usam HTTPS, lista de domínios de distribuição, checagem de endereços públicos e redirecionamentos, tipo de conteúdo de áudio ou vídeo, limites de tempo e tamanho. As URLs temporárias não são persistidas. A resolução DNS e a conexão ocorrem em etapas distintas. Não use em redes com DNS hostil.
+
+A importação aceita caminhos absolutos de unidades locais, bloqueia UNC, caminhos de dispositivo, nomes reservados, fluxos alternativos, travessia, caminhos acima de 245 caracteres e pontos de nova análise. Isso pode bloquear diretórios sincronizados. Os CSVs não autorizam a abertura de caminhos nem executam fórmulas. Arquivos compactados devem ser extraídos separadamente.
+
+FFmpeg e ffprobe recebem listas de argumentos sem shell, com protocolo file e lista permitida de demuxers. O aplicativo não é uma sandbox para mídia hostil. Use pastas sob seu controle. A validação de caminhos não previne todas as trocas concorrentes de arquivos por outro processo. Não use como administrador.
+
+A verificação inicial de espaço é uma estimativa. O teste real de escrita cria um temporário exclusivo no destino. Cancelamento e falhas normais removem o temporário. Uma queda de energia pode deixar arquivos .cf-* incompletos. Verifique que a aplicação e o FFmpeg foram encerrados antes de removê-los. Substituir pode trocar arquivos preexistentes fora da fila após confirmação. Prefira Renomear.
+
+O banco local guarda caminhos, títulos, referências, erros e histórico sem criptografia. O log rotativo registra classe de falha e horário. Não compartilhe o banco nem detalhes de erro sem revisar. Desinstalar preserva os dados pessoais. O pacote não está assinado. Os hashes de FFmpeg vêm do manifesto WinGet Gyan.FFmpeg.Essentials 9.1 e dos executáveis extraídos do ZIP verificado. Consulte scripts/tools.ps1 e scripts/build.ps1.

@@ -1,0 +1,10 @@
+VSVersionInfo(
+ ffi=FixedFileInfo(filevers=(1,0,0,0),prodvers=(1,0,0,0),mask=63,flags=0,OS=0x40004,fileType=1,subtype=0,date=(0,0)),
+ kids=[StringFileInfo([StringTable('041604B0',[
+ StringStruct('CompanyName','CodeFable'),
+ StringStruct('FileDescription','CodeFable Export'),
+ StringStruct('FileVersion','1.0.0.0'),
+ StringStruct('ProductName','CodeFable Export'),
+ StringStruct('ProductVersion','1.0'),
+ StringStruct('OriginalFilename','CodeFable-Export.exe')])]),
+ VarFileInfo([VarStruct('Translation',[1046,1200])])])
