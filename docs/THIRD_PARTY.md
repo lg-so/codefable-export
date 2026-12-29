@@ -11,3 +11,8 @@ Pacote para uso pessoal local. Antes de redistribuir binários a terceiros, prov
 
 * yt-dlp 2026.12.12 para Windows, https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.12. Consulte YTDLP-LICENSE.txt. O código principal é Unlicense e o executável empacotado contém dependências sob outras licenças, incluindo GPLv3.
 * Deno 2.9.10, MIT, https://github.com/denoland/deno/releases/tag/v2.9.10. Consulte DENO-LICENSE.txt.
+
+
+## Distribuição online (GitHub Releases)
+
+Os pacotes com `Online` no nome contêm os arquivos do aplicativo e scripts de configuração, sem redistribuir os binários de terceiros acima. A configuração baixa uv 0.14.0 da distribuição oficial da Astral (https://github.com/astral-sh/uv/releases/tag/0.14.0), o Python gerenciado pelo uv, as rodas de PySide6 Essentials e Shiboken do PyPI, FFmpeg/ffprobe da Gyan, yt-dlp e Deno dos releases upstream fixados nos scripts. Os arquivos de terceiros baixados permanecem na pasta local da instalação. Os termos e licenças de cada fornecedor continuam aplicáveis. O usuário pode inspecionar os scripts e os códigos-fontes upstream, e não há proibição de substituir bibliotecas nos termos das respectivas licenças. O pacote offline pessoal mantém a restrição de redistribuição descrita acima.

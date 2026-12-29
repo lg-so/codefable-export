@@ -2,7 +2,18 @@
 
 Suas mídias, do seu jeito.
 
-Aplicativo local em português para Windows 10/11 x64. A versão 1.0 é pessoal e não tem assinatura digital. O instalador por usuário cria um atalho no menu Iniciar. Na versão portátil, extraia a pasta inteira antes de abrir CodeFable-Export.exe. Mantenha bin e _internal ao lado dele. Python, Qt, FFmpeg, ffprobe, yt-dlp e Deno já acompanham a distribuição.
+[![Baixar para Windows](https://img.shields.io/badge/Baixar%20para%20Windows-0048F7?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/lg-so/codefable-export/releases/latest/download/CodeFable-Export-Online-Setup-x64.exe)
+
+[Versão portátil (.zip)](https://github.com/lg-so/codefable-export/releases/latest/download/CodeFable-Export-Online-Portable-x64.zip) · [Versões e hashes SHA256](https://github.com/lg-so/codefable-export/releases/latest)
+
+## Instalação
+
+- Windows 10/11 x64, conexão com internet na primeira instalação e espaço livre para os componentes.
+- Execute o instalador, aguarde a configuração automática e abra o atalho no menu Iniciar. Não é necessário instalar Python, Qt, FFmpeg, ffprobe, yt-dlp ou Deno manualmente.
+- Na versão portátil, extraia **a pasta inteira** e abra `CodeFable-Export.cmd`. A primeira abertura prepara os componentes; se mover a pasta, a configuração será refeita.
+- A conversão de arquivos locais funciona offline depois da configuração. A consulta a plataformas exige conexão.
+- A distribuição online não inclui binários de terceiros. O instalador baixa versões fixadas dos fornecedores oficiais e confere integridade. O executável do instalador não tem assinatura digital; verifique a origem e os hashes publicados antes de abrir.
+- Use apenas mídias próprias, de domínio público ou para as quais você tenha autorização de download e conversão.
 
 ## Baixar por link
 
@@ -38,7 +49,7 @@ Ctrl+O abre arquivos, Ctrl+Shift+O abre uma pasta, Ctrl+L foca a entrada, Ctrl+E
 
 Dados em %LOCALAPPDATA%\CodeFable Export. A fila não retoma sozinha. O histórico exibe as 500 últimas operações. A desinstalação preserva dados e exportações.
 
-## Recompilar no Windows
+## Recompilar o pacote pessoal no Windows
 
 Na raiz, com Python Launcher, pip, PowerShell 7, curl, tar e winget disponíveis, execute em sequência:
 
@@ -47,4 +58,13 @@ Na raiz, com Python Launcher, pip, PowerShell 7, curl, tar e winget disponíveis
     ./scripts/build.ps1
     ./scripts/smoke.ps1
 
-O bootstrap instala uv localmente, Python 3.12.16 gerenciado pelo uv e Inno Setup 6.7.3 para o usuário quando necessário. O build recria dist/CodeFable-Export e grava o instalador, o ZIP e SHA256SUMS.txt em release. Para executar a partir do código, use .venv/Scripts/python src/main.py. Verifique o hash do pacote antes de abrir. Consulte docs no repositório e licenses na distribuição.
+Os comandos abaixo geram a distribuição offline pessoal, não destinada à redistribuição. O bootstrap instala uv localmente, Python 3.12.16 gerenciado pelo uv e Inno Setup 6.7.3 para o usuário quando necessário. O build recria dist/CodeFable-Export e grava o instalador, o ZIP e SHA256SUMS.txt em release. Para executar a partir do código, use .venv/Scripts/python src/main.py. Verifique o hash do pacote antes de abrir. Consulte docs no repositório e licenses na distribuição.
+
+## Gerar a distribuição online
+
+Com o ambiente de desenvolvimento já preparado, execute:
+
+    ./scripts/test-online.ps1
+    ./scripts/build-online.ps1
+
+Esses comandos geram um instalador e ZIP contendo somente os arquivos do aplicativo e scripts de instalação; os componentes externos são obtidos pelo computador do usuário na primeira configuração. Consulte [componentes e licenças](docs/THIRD_PARTY.md).
